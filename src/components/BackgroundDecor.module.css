@@ -1,0 +1,125 @@
+.wrapper {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.gradientOrb1,
+.gradientOrb2 {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+}
+
+.gradientOrb1 {
+  width: 560px;
+  height: 560px;
+  top: -140px;
+  right: -100px;
+  background: radial-gradient(circle, var(--color-primary-light) 0%, transparent 68%);
+  opacity: 0.45;
+}
+
+.gradientOrb2 {
+  width: 480px;
+  height: 480px;
+  bottom: -120px;
+  left: -80px;
+  background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
+  opacity: 0.4;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--chart-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--chart-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 75%);
+  opacity: 0.4;
+}
+
+.chartSvg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  opacity: 0.35;
+}
+
+.chartStroke {
+  stroke: var(--color-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.floatingIcon {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  color: var(--color-primary);
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-sm);
+  opacity: 0.7;
+}
+
+.aiOrb {
+  position: absolute;
+  top: 18%;
+  right: 18%;
+  width: 100px;
+  height: 100px;
+  opacity: 0.25;
+}
+
+.aiRing {
+  position: absolute;
+  inset: 0;
+  border: 2px dashed var(--color-primary-light);
+  border-radius: 50%;
+  animation: spin 24s linear infinite;
+}
+
+.aiCore {
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--color-primary), var(--color-accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+}
+
+.aiLabel {
+  color: white;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .aiOrb,
+  .floatingIcon:nth-child(n + 3) {
+    display: none;
+  }
+}

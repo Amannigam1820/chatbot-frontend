@@ -1,0 +1,216 @@
+.chatPanel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(99, 102, 241, 0.06) inset;
+  overflow: hidden;
+}
+
+.chatHeader {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  background: linear-gradient(
+    180deg,
+    var(--color-surface-muted) 0%,
+    transparent 100%
+  );
+}
+
+.chatHeader h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.chatSubtitle {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 0.2rem;
+  font-weight: 500;
+}
+
+.status {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--color-success);
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(5, 150, 105, 0.1);
+  border: 1px solid rgba(5, 150, 105, 0.2);
+}
+
+[data-theme='dark'] .status {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.25);
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success);
+  box-shadow: 0 0 8px var(--color-success);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+}
+
+.conversationBody {
+  flex: 1;
+  min-height: 0;
+  padding: 1.25rem 1.5rem 1.5rem;
+  scroll-behavior: smooth;
+}
+
+.blockLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-primary);
+  margin-bottom: 0.85rem;
+}
+
+.recommendationsBlock {
+  margin-bottom: 1.5rem;
+}
+
+.chatBlock {
+  margin-top: 0;
+}
+
+.recommendationsBlock + .chatBlock {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--color-border);
+}
+
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.noResults {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  padding: 0.75rem 0;
+  line-height: 1.55;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.inputForm {
+  flex-shrink: 0;
+  display: flex;
+  gap: 0.65rem;
+  padding: 1rem 1.5rem 1.15rem;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+}
+
+.inputForm input {
+  flex: 1;
+  padding: 0.9rem 1.15rem;
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  background: var(--input-bg);
+  color: var(--color-text);
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.inputForm input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.inputForm input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14);
+}
+
+.inputForm input:disabled {
+  opacity: 0.55;
+}
+
+.inputForm button {
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-md);
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.inputForm button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.inputForm button:not(:disabled):hover {
+  transform: scale(1.06);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 600px) {
+  .conversationBody {
+    padding: 1rem;
+  }
+
+  .chatHeader {
+    padding: 0.75rem 1rem;
+  }
+
+  .inputForm {
+    padding: 0.85rem 1rem;
+  }
+
+  .inputForm button {
+    width: 46px;
+    height: 46px;
+  }
+}
